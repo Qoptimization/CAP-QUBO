@@ -29,7 +29,8 @@ python generate_instances.py --n-bids 100 200 --distribution uniform decay --num
 | `--num-instances` | 1 | instances per number of bids and distribution |
 | `--n-items` | 100 | number of items |
 | `--n-bidders` | 100 | number of bidders |
-| `--bundle-size` | 3 | items per bid in `uniform` and `quadratic` |
+| `--bundle-min`, `--bundle-max` | 1, 3 | range of the bundle size |
+| `--price-min`, `--price-max` | 10, 100 | price range |
 | `--alpha` | 0.55 | parameter of `decay` |
 | `--seed` | 42 | random seed |
 | `--output-dir` | `instances` | output folder |
@@ -48,7 +49,7 @@ python build_qubo.py instances/uniform/m100/cap_100_100_uniform_000.json --formu
 | Option | Default | Meaning |
 |---|---|---|
 | `--formulation` | `svf pcf` | formulations to build |
-| `--penalty` | `pmax` | `pmax`, `vmax`, or a number `r` for `P = r * p_max` |
+| `--penalty` | `pmax+1` | `pmax+1` for `P = p_max + 1`, `vmax` for `P = V_max`, or a number `r` for `P = r * p_max` |
 | `--output-dir` | `qubo` | output folder |
 
 ## 3. Load a matrix

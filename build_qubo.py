@@ -67,9 +67,12 @@ BUILDERS = {"svf": build_svf, "pcf": build_pcf}
 
 
 def penalty_value(instance, penalty):
-    """'pmax' -> p_max, 'vmax' -> V_max, a number r -> r * p_max."""
-    if penalty == "pmax":
-        return instance["p_max"]
+    """'pmax+1' -> p_max + 1, 'vmax' -> V_max, a number r -> r * p_max.
+
+    The formulations are equivalent to the CAP if P > p_max (Theorems 4.1, 4.2).
+    """
+    if penalty == "pmax+1":
+        return instance["p_max"] + 1
     if penalty == "vmax":
         return instance["V_max"]
     return float(penalty) * instance["p_max"]
@@ -79,8 +82,8 @@ def main():
     parser = argparse.ArgumentParser(description="Build SVF and PCF QUBO matrices.")
     parser.add_argument("input", help="instance file, or a folder searched recursively")
     parser.add_argument("--formulation", nargs="+", default=["svf", "pcf"], choices=sorted(BUILDERS))
-    parser.add_argument("--penalty", default="pmax",
-                        help="pmax (default), vmax, or a number r for P = r * p_max")
+    parser.add_argument("--penalty", default="pmax+1",
+                        help="pmax+1 (default), vmax, or a number r for P = r * p_max")
     parser.add_argument("--output-dir", default="qubo")
     args = parser.parse_args()
 
